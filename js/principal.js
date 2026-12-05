@@ -100,6 +100,7 @@ const secoesMenu = linksMenu.map(a => $(a.getAttribute('href'))).filter(Boolean)
 function alternarMenu(abrir = !menu.classList.contains('aberto')) {
   menu.classList.toggle('aberto', abrir);
   hamburguer.setAttribute('aria-expanded', String(abrir));
+  topo.classList.toggle('menu-aberto', abrir);
   document.body.style.overflow = abrir ? 'hidden' : '';
 }
 hamburguer.addEventListener('click', () => alternarMenu());

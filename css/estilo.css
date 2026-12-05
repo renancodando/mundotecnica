@@ -204,6 +204,8 @@ main, .rodape { position: relative; z-index: 2; }
   body { font-size: 16px; }
   .menu { position: fixed; inset: 0; z-index: -1; flex-direction: column; justify-content: center; gap: 8px; padding: 0 var(--margem); background: rgba(7, 6, 5, .97); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
   .menu.aberto { opacity: 1; visibility: visible; }
+  /* backdrop-filter no topo vira containing block do menu fixo e ele encolhe pro tamanho do header */
+  .topo.menu-aberto { backdrop-filter: none; -webkit-backdrop-filter: none; background: transparent; transition: none; }
   .menu a { font: 700 44px/1.2 "Outfit"; letter-spacing: -.03em; color: var(--texto); }
   .topo > .botao-pequeno { display: none; }
   .hamburguer { display: block; }
