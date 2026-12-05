@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RNCWEB · Assistência Técnica de Smartphones</title>
+<meta name="description" content="Assistência técnica especializada em smartphones: troca de tela, bateria, conector, câmeras, software e micro-solda. Orçamento sem compromisso direto no WhatsApp.">
+<meta name="theme-color" content="#070605">
+<meta property="og:title" content="RNCWEB · Assistência Técnica de Smartphones">
+<meta property="og:description" content="Diagnóstico preciso, reparo especializado e garantia. Peça seu orçamento no WhatsApp.">
+<meta property="og:type" content="website">
+<link rel="preload" href="fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+</head>
+<body>
+
+<div class="carregador" id="carregador" aria-hidden="true">
+  <span class="carregador-marca">RNCWEB</span>
+  <span class="carregador-num" id="carregador-num">000</span>
+</div>
+
+<canvas id="cena" aria-hidden="true"></canvas>
+<div class="vinheta" aria-hidden="true"></div>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="RNCWEB, voltar ao início">
+    <b>RNCWEB</b><span>Assistência<br>técnica</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Principal">
+    <a href="#jornada">Processo</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#diferenciais">Diferenciais</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="botao botao-pequeno" href="#contato">Orçamento</a>
+  <button class="hamburguer" id="hamburguer" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</header>
+
+<aside class="trilho" id="trilho" aria-hidden="true">
+  <span class="trilho-num" id="trilho-num">00</span>
+  <span class="trilho-barra"><i id="trilho-progresso"></i></span>
+  <span class="trilho-total">/ 04</span>
+</aside>
+
+<main>
+
+  <!-- HERO -->
+  <section class="secao hero" id="inicio">
+    <div class="hero-conteudo">
+      <p class="rotulo"><i></i>Assistência técnica · Smartphones</p>
+      <h1 class="hero-titulo">
+        <span class="linha"><span>Reconstruímos</span></span>
+        <span class="linha"><span>o seu <em>celular.</em></span></span>
+      </h1>
+      <p class="hero-texto">Diagnóstico preciso, reparo em nível de placa e garantia em todos os serviços. Do vidro trincado à micro-solda, cada peça volta ao lugar certo.</p>
+      <div class="hero-acoes">
+        <a class="botao" href="#contato" data-whatsapp-rapido>Orçamento no WhatsApp <span aria-hidden="true">→</span></a>
+        <a class="botao botao-contorno" href="#jornada">Ver o processo</a>
+      </div>
+    </div>
+    <ul class="hero-selos" aria-label="Destaques">
+      <li><b>Garantia</b><span>em todos os serviços</span></li>
+      <li><b>Orçamento</b><span>sem compromisso</span></li>
+      <li><b>Peças</b><span>originais ou certificadas</span></li>
+    </ul>
+    <a class="rolar" href="#jornada" aria-label="Rolar para o processo"><span>Role</span><i></i></a>
+  </section>
+
+  <!-- JORNADA 3D: 4 capítulos presos à rolagem -->
+  <section class="jornada" id="jornada" aria-label="Como reparamos o seu aparelho">
+    <div class="jornada-fixa">
+      <article class="capitulo" data-capitulo="0">
+        <p class="capitulo-num">01 <span>/ 04</span></p>
+        <h2 class="capitulo-titulo">Diagnóstico</h2>
+        <p class="capitulo-texto">Um feixe de análise percorre o aparelho camada por camada. Hardware e software testados para achar a causa real, não só o sintoma.</p>
+        <ul class="capitulo-dados"><li><span>Tela</span><b>verificada</b></li><li><span>Bateria</span><b>saúde medida</b></li><li><span>Placa</span><b>mapeada</b></li></ul>
+      </article>
+      <article class="capitulo" data-capitulo="1">
+        <p class="capitulo-num">02 <span>/ 04</span></p>
+        <h2 class="capitulo-titulo">Desmontagem</h2>
+        <p class="capitulo-texto">Vidro, tela, moldura, bateria, placa e traseira separados com ferramentas de precisão e controle estático. Nada é forçado.</p>
+        <ul class="capitulo-dados"><li><span>Camadas</span><b>6</b></li><li><span>Proteção</span><b>antiestática</b></li><li><span>Registro</span><b>peça a peça</b></li></ul>
+      </article>
+      <article class="capitulo" data-capitulo="2">
+        <p class="capitulo-num">03 <span>/ 04</span></p>
+        <h2 class="capitulo-titulo">Reparo</h2>
+        <p class="capitulo-texto">Troca de componentes ou micro-solda direto na placa-mãe. Cada trilha conferida antes de fechar.</p>
+        <ul class="capitulo-dados"><li><span>Nível</span><b>placa-mãe</b></li><li><span>Peças</span><b>certificadas</b></li><li><span>Aprovação</span><b>antes do reparo</b></li></ul>
+      </article>
+      <article class="capitulo" data-capitulo="3">
+        <p class="capitulo-num">04 <span>/ 04</span></p>
+        <h2 class="capitulo-titulo">Entrega</h2>
+        <p class="capitulo-texto">Remontado, testado em funcionamento, desempenho e segurança. Volta pra sua mão com garantia.</p>
+        <ul class="capitulo-dados"><li><span>Testes</span><b>completos</b></li><li><span>Garantia</span><b>no serviço e nas peças</b></li><li><span>Status</span><b>pronto</b></li></ul>
+      </article>
+      <div class="hud" aria-hidden="true">
+        <span class="hud-linha" id="hud-scan">SCAN · <b>000%</b></span>
+        <span class="hud-linha" id="hud-camadas">CAMADAS · <b>06</b></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="secao servicos" id="servicos">
+    <header class="cabecalho revelar">
+      <p class="rotulo"><i></i>Serviços</p>
+      <h2 class="titulo">Do vidro à <em>placa-mãe.</em></h2>
+      <p class="subtitulo">Serviços especializados para iPhone, Samsung, Motorola, Xiaomi e outras marcas.</p>
+    </header>
+    <div class="grade-servicos">
+      <article class="servico revelar"><span class="servico-num">01</span><h3>Troca de tela</h3><p>Substituição com alta qualidade, nitidez e toque preciso.</p><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M17 12l14 10M19 30l10-8"/></svg></article>
+      <article class="servico revelar"><span class="servico-num">02</span><h3>Bateria</h3><p>Mais autonomia e segurança, com descarte correto da antiga.</p><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="15" width="30" height="18" rx="4"/><path d="M40 21v6M14 24h6M26 24h6"/></svg></article>
+      <article class="servico revelar"><span class="servico-num">03</span><h3>Conector</h3><p>Reparo ou troca do conector de carga e dados.</p><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="20" width="20" height="10" rx="5"/><path d="M24 30v12M18 6v10M30 6v10"/></svg></article>
+      <article class="servico revelar"><span class="servico-num">04</span><h3>Câmeras</h3><p>Foco, estabilidade e definição de volta, frontal ou traseira.</p><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="6"/><circle cx="24" cy="25" r="7"/><path d="M17 12l3-5h8l3 5"/></svg></article>
+      <article class="servico revelar"><span class="servico-num">05</span><h3>Software</h3><p>Atualização, otimização e reparo de sistema, iOS e Android.</p><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 15l-9 9 9 9M31 15l9 9-9 9M27 10l-6 28"/></svg></article>
+      <article class="servico revelar"><span class="servico-num">06</span><h3>Micro-solda</h3><p>Reparo em nível de placa-mãe com precisão e equipamento próprio.</p><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l14-14M22 26l6-16 10 10-16 6z"/><circle cx="36" cy="38" r="2"/><circle cx="41" cy="31" r="1.5"/></svg></article>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="secao processo" id="processo">
+    <header class="cabecalho revelar">
+      <p class="rotulo"><i></i>Como funciona</p>
+      <h2 class="titulo">Sem surpresa <em>no caminho.</em></h2>
+    </header>
+    <ol class="etapas" id="etapas">
+      <li class="etapa revelar"><span>01</span><h3>Diagnóstico</h3><p>Análise técnica completa para identificar a causa do problema.</p></li>
+      <li class="etapa revelar"><span>02</span><h3>Aprovação</h3><p>Você recebe o orçamento detalhado e só aprova se fizer sentido.</p></li>
+      <li class="etapa revelar"><span>03</span><h3>Reparo</h3><p>Execução por especialistas, com peças de qualidade e padrão técnico rigoroso.</p></li>
+      <li class="etapa revelar"><span>04</span><h3>Testes finais</h3><p>Funcionamento, desempenho e segurança validados antes da entrega.</p></li>
+      <li class="etapas-linha" aria-hidden="true"><i id="etapas-progresso"></i></li>
+    </ol>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section class="secao diferenciais" id="diferenciais">
+    <header class="cabecalho revelar">
+      <p class="rotulo"><i></i>Diferenciais</p>
+      <h2 class="titulo">Confiança que <em>dá pra ver.</em></h2>
+    </header>
+    <div class="grade-diferenciais">
+      <article class="diferencial revelar"><b>Garantia</b><p>No serviço e nas peças, com suporte depois do reparo.</p></article>
+      <article class="diferencial revelar"><b>Peças de qualidade</b><p>Originais ou equivalentes certificadas, nunca a mais barata.</p></article>
+      <article class="diferencial revelar"><b>Atendimento técnico</b><p>Quem atende entende do aparelho, do início ao fim.</p></article>
+      <article class="diferencial revelar"><b>Agilidade</b><p>Diagnóstico ágil e prazo informado antes de começar.</p></article>
+    </div>
+    <div class="faixa" aria-hidden="true"><div class="faixa-trilho" id="faixa">Tela · Bateria · Conector · Câmeras · Software · Micro-solda · Tela · Bateria · Conector · Câmeras · Software · Micro-solda ·&nbsp;</div></div>
+  </section>
+
+  <!-- DÚVIDAS -->
+  <section class="secao duvidas" id="duvidas">
+    <header class="cabecalho revelar">
+      <p class="rotulo"><i></i>Dúvidas frequentes</p>
+      <h2 class="titulo">Antes de <em>você perguntar.</em></h2>
+    </header>
+    <div class="perguntas">
+      <details class="pergunta revelar"><summary>Quanto custa o orçamento?<i></i></summary><p>O orçamento é sem compromisso. Você recebe o diagnóstico e o valor antes de qualquer reparo e decide se quer seguir.</p></details>
+      <details class="pergunta revelar"><summary>Quanto tempo demora o reparo?<i></i></summary><p>Depende do serviço e da disponibilidade da peça. O prazo é informado junto com o orçamento, antes de começar.</p></details>
+      <details class="pergunta revelar"><summary>O serviço tem garantia?<i></i></summary><p>Sim. Todos os serviços têm garantia no serviço e nas peças, com o prazo descrito no orçamento.</p></details>
+      <details class="pergunta revelar"><summary>Vou perder meus dados?<i></i></summary><p>Na maioria dos reparos os dados ficam intactos. Quando existe algum risco, você é avisado antes. Se puder, faça backup.</p></details>
+      <details class="pergunta revelar"><summary>Vocês atendem quais marcas?<i></i></summary><p>iPhone, Samsung, Motorola, Xiaomi, LG e outras. Se a sua não estiver na lista, chama no WhatsApp que a gente confirma.</p></details>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="secao contato" id="contato">
+    <div class="contato-texto revelar">
+      <p class="rotulo"><i></i>Orçamento</p>
+      <h2 class="titulo">Pronto pra ter o seu <em>de volta?</em></h2>
+      <p class="subtitulo">Conta o que aconteceu. O pedido chega pronto no nosso WhatsApp e a gente responde com o próximo passo.</p>
+      <ul class="contato-info">
+        <li><span>Horário</span><b>Seg a sex, 9h às 19h · Sáb, 9h às 14h</b></li>
+        <li><span>Endereço</span><b>Rua Exemplo, 1000 · Centro · Sua Cidade/UF</b></li>
+        <li><span>Telefone</span><b>(00) 00000-0000</b></li>
+        <li><span>E-mail</span><b>contato@rncweb.com.br</b></li>
+      </ul>
+    </div>
+    <form class="formulario revelar" id="formulario" novalidate>
+      <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required placeholder="Como podemos te chamar?"></label>
+      <label class="campo"><span>WhatsApp</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(00) 00000-0000"></label>
+      <label class="campo"><span>Aparelho</span>
+        <select name="aparelho" required>
+          <option value="">Selecione a marca</option>
+          <option>iPhone</option><option>Samsung</option><option>Motorola</option><option>Xiaomi</option><option>LG</option><option>Outro</option>
+        </select>
+      </label>
+      <label class="campo"><span>O que aconteceu?</span><textarea name="problema" rows="3" required placeholder="Ex.: tela trincada, não carrega, câmera embaçada…"></textarea></label>
+      <button class="botao botao-largo" type="submit">Enviar pelo WhatsApp <span aria-hidden="true">→</span></button>
+      <p class="formulario-aviso" id="formulario-aviso" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="rodape-marca">RNCWEB</div>
+  <p>Assistência técnica especializada em smartphones.</p>
+  <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#jornada">Processo</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
+  <small>© 2026 RNCWEB. Todos os direitos reservados.</small>
+</footer>
+
+<a class="flutuante" href="#contato" data-whatsapp-rapido aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.6-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
+
+<!-- vendor local: nada de CDN, abre até offline. RNCWEB -->
+<script src="vendor/gsap/gsap.min.js"></script>
+<script src="vendor/gsap/ScrollTrigger.min.js"></script>
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>
