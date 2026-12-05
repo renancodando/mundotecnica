@@ -16,3 +16,9 @@ Abra com qualquer servidor estático (os módulos ES não rodam via `file://`):
 ```bash
 npx serve .
 ```
+
+## Antes de publicar
+
+- Número do WhatsApp: `CONFIG.whatsapp` no topo de `js/principal.js` (só dígitos, com DDI e DDD, ex.: `5511999999999`).
+- Endereço, horário, telefone e e-mail: bloco `#contato` no `index.html` (hoje estão com dados de exemplo).
+- Sem WebGL2 o site continua funcionando: a página ganha a classe `sem-3d` e só o fundo fica estático.
