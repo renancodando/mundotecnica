@@ -20,12 +20,14 @@ const linkWhats = texto => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURICom
 
 // quadros-chave da cena por "pos" contínuo: 0 hero · 1..5 jornada (4 capítulos) · 6 resto
 function quadrosChave(movel, meiaLargura) {
-  const lado = movel ? 0 : meiaLargura * 0.42;
-  const y = movel ? 22 : 0;
-  const e = movel ? 0.62 : 0.82;
-  const yPlaca = y - 38 * e * 1.3;
+  const lado = movel ? 0 : meiaLargura * 0.52;
+  // no celular o aparelho sobe e encolhe pra não brigar com os cards de texto
+  const y = movel ? 34 : 0;
+  const e = movel ? 0.52 : 0.82;
+  const brilhoHero = movel ? 0.45 : 1;
+  const yPlaca = y - 38 * e * (movel ? 1 : 1.3);
   return [
-    { p: 0, x: lado, y, z: 0, rx: 0.12, ry: -0.35, rz: 0.04, escala: e, explode: 0, scan: 300, foco: 0, brilho: 1, giro: 1 },
+    { p: 0, x: movel ? 0 : meiaLargura * 0.4, y: movel ? 40 : 0, z: 0, rx: 0.12, ry: -0.35, rz: 0.04, escala: e, explode: 0, scan: 300, foco: 0, brilho: brilhoHero, giro: 1 },
     { p: 1, x: lado * 0.9, y, z: 0, rx: 0.05, ry: 0, rz: 0, escala: e * 1.02, explode: 0, scan: 110, foco: 0, brilho: 1, giro: 0 },
     { p: 1.85, x: lado * 0.9, y, z: 0, rx: 0.05, ry: 0, rz: 0, escala: e * 1.02, explode: 0, scan: -110, foco: 0, brilho: 1, giro: 0 },
     { p: 2.15, x: lado * 0.85, y, z: 0, rx: 0.12, ry: -0.75, rz: 0.02, escala: e * 0.95, explode: 0.3, scan: -300, foco: 0, brilho: 1, giro: 0 },

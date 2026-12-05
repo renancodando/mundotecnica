@@ -83,15 +83,15 @@ function montarBlocos(passo) {
       let brilho = 0.05;
       const yr = y / (ALTURA / 2);
       if (yr > 0.84 && Math.abs(x) < 26) brilho = 0.25;
-      if (yr > 0.38 && yr < 0.64 && Math.abs(x) < 24) brilho = 0.75 + 0.25 * ((i + j) % 2);
+      if (yr > 0.38 && yr < 0.64 && Math.abs(x) < 24) brilho = 0.42 + 0.12 * ((i + j) % 2);
       if (yr < 0.26 && yr > -0.7) {
         const ci = Math.floor((x + 30) / 15), cj = Math.floor((y + 112) / 15);
         const cx = -30 + ci * 15 + 7.5, cy = -112 + cj * 15 + 7.5;
-        if (Math.abs(x - cx) < 5 && Math.abs(y - cy) < 5) brilho = 0.3 + 0.5 * semente(ci * 13 + cj * 7)();
+        if (Math.abs(x - cx) < 5 && Math.abs(y - cy) < 5) brilho = 0.1 + 0.26 * semente(ci * 13 + cj * 7)();
       }
-      if (yr < -0.84 && Math.abs(x) < 14) brilho = 0.5;
+      if (yr < -0.84 && Math.abs(x) < 14) brilho = 0.3;
       add(x, y, 2.4, CAMADAS.tela, cores.tela, [lado, lado, 1], brilho);
-      if ((i + j) % 3 === 0) add(x, y, 3.9, CAMADAS.vidro, cores.vidro, [lado * 0.32, lado * 0.32, 0.4], 0.12);
+      if ((i * 7 + j * 3) % 11 === 0) add(x, y, 3.9, CAMADAS.vidro, cores.vidro, [lado * 0.26, lado * 0.26, 0.3], 0.02);
     }
   }
   return b;
@@ -235,7 +235,7 @@ export function criarCena(canvas, { movel }) {
 
   const compositor = new EffectComposer(renderizador);
   compositor.addPass(new RenderPass(cena, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), movel ? 0.85 : 1.05, 0.55, 0.62);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), movel ? 0.7 : 0.85, 0.5, 0.68);
   compositor.addPass(bloom);
   compositor.addPass(new OutputPass());
 
