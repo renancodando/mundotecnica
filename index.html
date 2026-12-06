@@ -3,209 +3,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RNCWEB · Assistência Técnica de Smartphones</title>
-<meta name="description" content="Assistência técnica especializada em smartphones: troca de tela, bateria, conector, câmeras, software e micro-solda. Orçamento sem compromisso direto no WhatsApp.">
-<meta name="theme-color" content="#070605">
-<meta property="og:title" content="RNCWEB · Assistência Técnica de Smartphones">
-<meta property="og:description" content="Diagnóstico preciso, reparo especializado e garantia. Peça seu orçamento no WhatsApp.">
+<title>RNCWEB · Assistência Técnica e Loja de Celulares</title>
+<meta name="description" content="Assistência técnica e loja de celulares: troca de tela, bateria, reparo de placa e conectores. Orçamento sem compromisso direto no WhatsApp.">
+<meta name="theme-color" content="#f4efe7">
+<meta property="og:title" content="RNCWEB · Assistência Técnica e Loja de Celulares">
+<meta property="og:description" content="Tecnologia que se reconstrói com precisão. Peça seu orçamento no WhatsApp.">
 <meta property="og:type" content="website">
 <link rel="preload" href="fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
-<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+<script>
+(() => {
+  const r = document.documentElement, c = document.createElement('canvas'), gl = window.WebGL2RenderingContext && c.getContext('webgl2');
+  gl?.getExtension('WEBGL_lose_context')?.loseContext();
+  r.classList.add(gl ? 'com-3d' : 'sem-3d');
+  if (gl && !matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('carregando');
+})();
+</script>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+<script src="vendor/gsap/gsap.min.js" defer></script>
+<script type="module" src="js/principal.js"></script>
 </head>
 <body>
 
-<div class="carregador" id="carregador" aria-hidden="true">
-  <span class="carregador-marca">RNCWEB</span>
-  <span class="carregador-num" id="carregador-num">000</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="-48 -47 96 94">
+    <path fill="#2b384f" d="M-34-44-34 46-16 34z"/><path fill="#4a5770" d="M-34-44-16 34-16-32z"/>
+    <path fill="#74abef" d="M-16-32-16-15 48-48z"/><path fill="#2f6fca" d="M-16-15-16 2 48-48z"/>
+    <path fill="#1f55a6" d="M-16 2 16 46 40 46z"/><path fill="#3a7bd5" d="M-16 2 40 46 6-6z"/>
+  </symbol>
+  <symbol id="i-aviao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" fill-opacity=".28" stroke="none" d="M21.5 2.5 10.5 13.5l3 8z"/><path d="M21.5 2.5 2.5 10.5l8 3 3 8zM10.5 13.5l11-11"/></symbol>
+  <symbol id="i-tela" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2.5" width="13" height="19" rx="2.2"/><path style="stroke:var(--acento,#2f6fca)" d="M9.5 6.5l3 3.2-2.2 2.4 3.4 3.6M13.7 7.8l2 1.2"/><path d="M10.8 18.6h2.4"/></symbol>
+  <symbol id="i-bateria" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h5M8 4.5h8a1.8 1.8 0 0 1 1.8 1.8v13.4A1.8 1.8 0 0 1 16 21.5H8a1.8 1.8 0 0 1-1.8-1.8V6.3A1.8 1.8 0 0 1 8 4.5z"/><path style="stroke:var(--acento,#2f6fca)" d="M13 8l-2.6 4.6h3.3L11 17"/></symbol>
+  <symbol id="i-placa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="11" height="11" rx="1.4"/><path d="M10 3v3.5M14 3v3.5M10 17.5V21M14 17.5V21M3 10h3.5M3 14h3.5M17.5 10H21M17.5 14H21"/><path style="stroke:var(--acento,#2f6fca)" d="M10 10h4v4h-4z"/></symbol>
+  <symbol id="i-conector" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5h8v6.8a4 4 0 0 1-8 0z"/><path d="M10.4 2.5v-1M13.6 2.5v-1M12 13.3v3.2a3.5 3.5 0 0 0 3.5 3.5h3"/><path style="stroke:var(--acento,#2f6fca)" d="M10.2 6.6h3.6"/></symbol>
+  <symbol id="i-caixa-ferramentas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v10.5H3zM8.5 9V6.6a1.4 1.4 0 0 1 1.4-1.4h4.2a1.4 1.4 0 0 1 1.4 1.4V9"/><path style="stroke:var(--acento,#2f6fca)" d="M3 13.5h18M10 12v3M14 12v3"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6 21 21"/><path style="stroke:var(--acento,#2f6fca)" d="M6.2 10.8h2l1.1-2.3 2.1 4.6 1.1-2.3h1.4"/></symbol>
+  <symbol id="i-orcamento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.2H6.6a1.6 1.6 0 0 0-1.6 1.6v14.1a1.6 1.6 0 0 0 1.6 1.6h10.8a1.6 1.6 0 0 0 1.6-1.6V5.8a1.6 1.6 0 0 0-1.6-1.6H16M9 2.5h6v3.2H9z"/><path style="stroke:var(--acento,#2f6fca)" d="M8.6 11h6.8M8.6 14.5h4.6M8.6 18h2.8"/></symbol>
+  <symbol id="i-reparo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 3.3a4.6 4.6 0 0 0-4.1 6.5L3.7 16.6a1.9 1.9 0 0 0 2.7 2.7l6.8-6.8a4.6 4.6 0 0 0 6.4-5.5l-2.7 2.7-2.4-.6-.6-2.4z"/><path style="stroke:var(--acento,#2f6fca)" d="M5.4 17.9h.01"/></symbol>
+  <symbol id="i-teste" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2.5" width="13" height="19" rx="2.2"/><path style="stroke:var(--acento,#2f6fca)" d="M8.8 12.2l2.2 2.2 4.3-4.6"/></symbol>
+  <symbol id="i-entrega" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.4 12 3l8.5 4.4v9.2L12 21l-8.5-4.4zM3.5 7.4 12 11.8l8.5-4.4M12 11.8V21"/><path style="stroke:var(--acento,#2f6fca)" d="M7.8 5.2l8.4 4.4"/></symbol>
+  <symbol id="i-garantia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 19.5 5.4v5.9c0 4.6-3.2 8.4-7.5 10.2-4.3-1.8-7.5-5.6-7.5-10.2V5.4z"/><path style="stroke:var(--acento,#2f6fca)" d="M8.7 12.1l2.3 2.3 4.4-4.7"/></symbol>
+  <symbol id="i-qualidade" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="6"/><path d="M8.2 14.2 6.8 21.5 12 19l5.2 2.5-1.4-7.3"/><path style="stroke:var(--acento,#2f6fca)" d="M12 6.6l.95 1.9 2.1.3-1.5 1.5.35 2.1L12 11.4l-1.9 1 .35-2.1-1.5-1.5 2.1-.3z"/></symbol>
+  <symbol id="i-rapidez" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.6 2.5 5 13.6h6.2L10.3 21.5l8.7-11.3h-6.3z"/><path style="stroke:var(--acento,#2f6fca)" d="M2.5 8.5h3M1.5 12h2.2M3 15.5h3"/></symbol>
+  <symbol id="i-atendimento" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2.5 2.5 0 0 1 2.5-2.5h11A2.5 2.5 0 0 1 20 6v7.6a2.5 2.5 0 0 1-2.5 2.5h-6.3L6.4 20v-3.9h0A2.5 2.5 0 0 1 4 13.6z"/><path style="stroke:var(--acento,#2f6fca)" d="M8.3 8.8h7.4M8.3 12h4.4"/></symbol>
+  <symbol id="i-transparencia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle style="stroke:var(--acento,#2f6fca)" cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-whats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8z"/><path fill="currentColor" stroke="none" d="M8.7 7.3c.3-.3.8-.3 1 .1l1 2c.2.3.1.7-.1 1l-.6.6c.6 1.3 1.7 2.4 3 3l.6-.6c.3-.3.7-.3 1-.1l2 1c.4.2.4.7.1 1l-.9.9c-.6.6-1.6.7-2.4.3-2.4-1.2-4.3-3.1-5.5-5.5-.4-.8-.3-1.8.3-2.4z"/></symbol>
+  <symbol id="i-email" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.6"/><path style="stroke:var(--acento,#2f6fca)" d="M3.5 6l8.5 7 8.5-7"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path style="stroke:var(--acento,#2f6fca)" d="M12 7.2V12l3.2 2"/></symbol>
+  <symbol id="i-local" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.8-6.1-6.8-11.3a6.8 6.8 0 0 1 13.6 0c0 5.2-6.8 11.3-6.8 11.3z"/><circle style="stroke:var(--acento,#2f6fca)" cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-telefone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 3.5h3.3l1.6 4.1-2.1 1.5a11.6 11.6 0 0 0 6.9 6.9l1.5-2.1 4.1 1.6v3.3a2 2 0 0 1-2.2 2A16.7 16.7 0 0 1 3.2 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-celular" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.4"/><path style="stroke:var(--acento,#2f6fca)" d="M10.5 5h3M11 18.5h2"/></symbol>
+  <symbol id="i-fone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.5"/><rect style="stroke:var(--acento,#2f6fca)" x="16.5" y="14" width="4" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-carregador" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="7" width="11" height="12" rx="2"/><path d="M10 7V3.5M14 7V3.5M12 19v2.5"/><path style="stroke:var(--acento,#2f6fca)" d="M12.8 10l-2 3h2.4l-2 3"/></symbol>
+  <symbol id="i-capa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2.5" width="13" height="19" rx="3"/><rect style="stroke:var(--acento,#2f6fca)" x="8.2" y="5" width="4.3" height="4.3" rx="1.2"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5A2.5 2.5 0 0 1 7 2.5h12.5v15H7a2.5 2.5 0 0 0-2.5 2.5zM4.5 20A2.5 2.5 0 0 0 7 22.5h12.5v-5"/><path style="stroke:var(--acento,#2f6fca)" d="M9 7.5h6.5M9 11h4"/></symbol>
+  <symbol id="i-pergunta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path style="stroke:var(--acento,#2f6fca)" d="M9.6 9.4a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1.1.9-1.1 1.6v.5M12 17h.01"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-fechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+  <symbol id="i-estrela" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.3L12 17.1l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></symbol>
+</svg>
+
+<div class="abertura" id="abertura" aria-hidden="true">
+  <canvas class="abertura-tela" id="abertura-tela"></canvas>
+  <p class="abertura-legenda" id="abertura-legenda">Dobrando o papel <b>00%</b></p>
+  <p class="abertura-dica">toque para pular</p>
 </div>
 
-<canvas id="cena" aria-hidden="true"></canvas>
-<div class="vinheta" aria-hidden="true"></div>
+<canvas class="mundo" id="mundo" aria-hidden="true"></canvas>
 
 <header class="topo" id="topo">
   <a class="marca" href="#inicio" aria-label="RNCWEB, voltar ao início">
-    <b>RNCWEB</b><span>Assistência<br>técnica</span>
+    <svg class="marca-icone" id="marca-icone" viewBox="0 0 96 94" aria-hidden="true"><use href="#i-logo"/></svg>
+    <b>RNCWEB</b><sup>®</sup>
   </a>
   <nav class="menu" id="menu" aria-label="Principal">
-    <a href="#jornada">Processo</a>
-    <a href="#servicos">Serviços</a>
-    <a href="#diferenciais">Diferenciais</a>
-    <a href="#duvidas">Dúvidas</a>
-    <a href="#contato">Contato</a>
+    <ul class="menu-lista">
+      <li><a href="#inicio">Início</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#loja">Loja</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
   </nav>
-  <a class="botao botao-pequeno" href="#contato">Orçamento</a>
-  <button class="hamburguer" id="hamburguer" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  <button class="botao botao-azul botao-topo" type="button" data-abrir="orcamento">
+    <span>Solicitar Orçamento</span><svg class="botao-icone" aria-hidden="true"><use href="#i-aviao"/></svg>
+  </button>
+  <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+    <svg aria-hidden="true"><use href="#i-menu"/></svg>
+  </button>
 </header>
 
-<aside class="trilho" id="trilho" aria-hidden="true">
-  <span class="trilho-num" id="trilho-num">00</span>
-  <span class="trilho-barra"><i id="trilho-progresso"></i></span>
-  <span class="trilho-total">/ 04</span>
+<aside class="trilho" aria-hidden="true">
+  <b style="--j:0"></b><i style="--j:0"></i><b style="--j:1"></b><i style="--j:1"></i><b style="--j:2"></b><i style="--j:2"></i><b style="--j:3"></b><i style="--j:3"></i><b style="--j:4"></b>
+  <span class="trilho-num">0%</span>
 </aside>
 
 <main>
-
-  <!-- HERO -->
-  <section class="secao hero" id="inicio">
-    <div class="hero-conteudo">
-      <p class="rotulo"><i></i>Assistência técnica · Smartphones</p>
-      <h1 class="hero-titulo">
-        <span class="linha"><span>Reconstruímos</span></span>
-        <span class="linha"><span>o seu <em>celular.</em></span></span>
-      </h1>
-      <p class="hero-texto">Diagnóstico preciso, reparo em nível de placa e garantia em todos os serviços. Do vidro trincado à micro-solda, cada peça volta ao lugar certo.</p>
-      <div class="hero-acoes">
-        <a class="botao" href="#contato" data-whatsapp-rapido>Orçamento no WhatsApp <span aria-hidden="true">→</span></a>
-        <a class="botao botao-contorno" href="#jornada">Ver o processo</a>
+  <section class="heroi" id="inicio" data-secao data-sai="0.95">
+    <div class="conteudo heroi-grade">
+      <div class="heroi-texto">
+        <h1 class="heroi-titulo">
+          <span class="dobra" style="--i:0">Assistência Técnica</span>
+          <span class="dobra" style="--i:1">e Loja de <em>Celulares</em></span>
+        </h1>
+        <p class="heroi-sub dobra" style="--i:2">Tecnologia que se reconstrói com precisão.</p>
+        <div class="heroi-acoes dobra" style="--i:3">
+          <button class="botao botao-azul" type="button" data-abrir="orcamento">Pedir Orçamento<svg class="botao-icone" aria-hidden="true"><use href="#i-aviao"/></svg></button>
+          <a class="botao botao-papel" href="#servicos">Conhecer Serviços</a>
+        </div>
+      </div>
+      <div class="heroi-palco" data-papel="celular">
+        <svg class="reserva reserva-celular" viewBox="0 0 96 94" aria-hidden="true"><use href="#i-logo"/></svg>
+        <span class="ancora" data-selo="ferramentas" style="--x:8%;--y:18%"></span>
+        <span class="ancora" data-selo="bateria" style="--x:90%;--y:30%"></span>
+        <span class="ancora" data-selo="carga" style="--x:4%;--y:64%"></span>
+        <span class="ancora" data-selo="caixa" style="--x:86%;--y:76%"></span>
+        <span class="ancora ancora-garca" data-garca style="--x:80%;--y:5%"></span>
       </div>
     </div>
-    <ul class="hero-selos" aria-label="Destaques">
-      <li><b>Garantia</b><span>em todos os serviços</span></li>
-      <li><b>Orçamento</b><span>sem compromisso</span></li>
-      <li><b>Peças</b><span>originais ou certificadas</span></li>
-    </ul>
-    <a class="rolar" href="#jornada" aria-label="Rolar para o processo"><span>Role</span><i></i></a>
+    <span class="ancora ancora-passaro" data-passaro style="--x:57%;--y:16%;--xm:84%;--ym:47%" data-dir="1"></span>
+    <span class="ancora ancora-passaro" data-passaro style="--x:91%;--y:62%;--xm:10%;--ym:58%" data-dir="-1" data-giro="0.25"></span>
+    <span class="ancora ancora-passaro ancora-passaro--p" data-passaro="papel" style="--x:47%;--y:70%;--xm:76%;--ym:92%" data-dir="1" data-z="60"></span>
+    <div class="relevo" data-relevo="0.62"></div>
   </section>
 
-  <!-- JORNADA 3D: 4 capítulos presos à rolagem -->
-  <section class="jornada" id="jornada" aria-label="Como reparamos o seu aparelho">
-    <div class="jornada-fixa">
-      <article class="capitulo" data-capitulo="0">
-        <p class="capitulo-num">01 <span>/ 04</span></p>
-        <h2 class="capitulo-titulo">Diagnóstico</h2>
-        <p class="capitulo-texto">Um feixe de análise percorre o aparelho camada por camada. Hardware e software testados para achar a causa real, não só o sintoma.</p>
-        <ul class="capitulo-dados"><li><span>Tela</span><b>verificada</b></li><li><span>Bateria</span><b>saúde medida</b></li><li><span>Placa</span><b>mapeada</b></li></ul>
-      </article>
-      <article class="capitulo" data-capitulo="1">
-        <p class="capitulo-num">02 <span>/ 04</span></p>
-        <h2 class="capitulo-titulo">Desmontagem</h2>
-        <p class="capitulo-texto">Vidro, tela, moldura, bateria, placa e traseira separados com ferramentas de precisão e controle estático. Nada é forçado.</p>
-        <ul class="capitulo-dados"><li><span>Camadas</span><b>6</b></li><li><span>Proteção</span><b>antiestática</b></li><li><span>Registro</span><b>peça a peça</b></li></ul>
-      </article>
-      <article class="capitulo" data-capitulo="2">
-        <p class="capitulo-num">03 <span>/ 04</span></p>
-        <h2 class="capitulo-titulo">Reparo</h2>
-        <p class="capitulo-texto">Troca de componentes ou micro-solda direto na placa-mãe. Cada trilha conferida antes de fechar.</p>
-        <ul class="capitulo-dados"><li><span>Nível</span><b>placa-mãe</b></li><li><span>Peças</span><b>certificadas</b></li><li><span>Aprovação</span><b>antes do reparo</b></li></ul>
-      </article>
-      <article class="capitulo" data-capitulo="3">
-        <p class="capitulo-num">04 <span>/ 04</span></p>
-        <h2 class="capitulo-titulo">Entrega</h2>
-        <p class="capitulo-texto">Remontado, testado em funcionamento, desempenho e segurança. Volta pra sua mão com garantia.</p>
-        <ul class="capitulo-dados"><li><span>Testes</span><b>completos</b></li><li><span>Garantia</span><b>no serviço e nas peças</b></li><li><span>Status</span><b>pronto</b></li></ul>
-      </article>
-      <div class="hud" aria-hidden="true">
-        <span class="hud-linha" id="hud-scan">SCAN · <b>000%</b></span>
-        <span class="hud-linha" id="hud-camadas">CAMADAS · <b>06</b></span>
+  <section class="secao" id="servicos" data-secao>
+    <div class="conteudo">
+      <h2 class="titulo"><span class="dobra">Nossos Serviços</span></h2>
+      <div class="faixa" data-papel="faixa" style="--n:5">
+        <button class="peca" type="button" data-peca style="--i:0" data-servico="Troca de Tela" data-detalhe="Display original ou de alta qualidade, com teste de toque, brilho e cores antes da entrega."><svg class="peca-icone" aria-hidden="true"><use href="#i-tela"/></svg><span class="peca-nome">Troca de Tela</span></button>
+        <button class="peca" type="button" data-peca style="--i:1" data-servico="Troca de Bateria" data-detalhe="Bateria nova com ciclo zerado e calibração. O aparelho volta a aguentar o dia."><svg class="peca-icone" aria-hidden="true"><use href="#i-bateria"/></svg><span class="peca-nome">Troca de Bateria</span></button>
+        <button class="peca" type="button" data-peca style="--i:2" data-servico="Reparo de Placa" data-detalhe="Micro-solda e diagnóstico em nível de componente para aparelho que não liga, reinicia ou esquenta."><svg class="peca-icone" aria-hidden="true"><use href="#i-placa"/></svg><span class="peca-nome">Reparo de Placa</span></button>
+        <button class="peca" type="button" data-peca style="--i:3" data-servico="Conectores" data-detalhe="Troca de conector de carga, fone e botões. Carregamento firme, sem mau contato."><svg class="peca-icone" aria-hidden="true"><use href="#i-conector"/></svg><span class="peca-nome">Conectores</span></button>
+        <button class="peca" type="button" data-peca style="--i:4" data-servico="Outros Serviços" data-detalhe="Câmeras, alto-falantes, tampas, software e limpeza interna. Pergunte pelo seu caso."><svg class="peca-icone" aria-hidden="true"><use href="#i-caixa-ferramentas"/></svg><span class="peca-nome">Outros Serviços</span></button>
       </div>
     </div>
   </section>
 
-  <!-- SERVIÇOS -->
-  <section class="secao servicos" id="servicos">
-    <header class="cabecalho revelar">
-      <p class="rotulo"><i></i>Serviços</p>
-      <h2 class="titulo">Do vidro à <em>placa-mãe.</em></h2>
-      <p class="subtitulo">Serviços especializados para iPhone, Samsung, Motorola, Xiaomi e outras marcas.</p>
-    </header>
-    <div class="grade-servicos">
-      <article class="servico revelar"><span class="servico-num">01</span><h3>Troca de tela</h3><p>Substituição com alta qualidade, nitidez e toque preciso.</p><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="4" width="22" height="40" rx="5"/><path d="M17 12l14 10M19 30l10-8"/></svg></article>
-      <article class="servico revelar"><span class="servico-num">02</span><h3>Bateria</h3><p>Mais autonomia e segurança, com descarte correto da antiga.</p><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="15" width="30" height="18" rx="4"/><path d="M40 21v6M14 24h6M26 24h6"/></svg></article>
-      <article class="servico revelar"><span class="servico-num">03</span><h3>Conector</h3><p>Reparo ou troca do conector de carga e dados.</p><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="20" width="20" height="10" rx="5"/><path d="M24 30v12M18 6v10M30 6v10"/></svg></article>
-      <article class="servico revelar"><span class="servico-num">04</span><h3>Câmeras</h3><p>Foco, estabilidade e definição de volta, frontal ou traseira.</p><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="6"/><circle cx="24" cy="25" r="7"/><path d="M17 12l3-5h8l3 5"/></svg></article>
-      <article class="servico revelar"><span class="servico-num">05</span><h3>Software</h3><p>Atualização, otimização e reparo de sistema, iOS e Android.</p><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 15l-9 9 9 9M31 15l9 9-9 9M27 10l-6 28"/></svg></article>
-      <article class="servico revelar"><span class="servico-num">06</span><h3>Micro-solda</h3><p>Reparo em nível de placa-mãe com precisão e equipamento próprio.</p><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40l14-14M22 26l6-16 10 10-16 6z"/><circle cx="36" cy="38" r="2"/><circle cx="41" cy="31" r="1.5"/></svg></article>
+  <section class="secao" id="como-funciona" data-secao>
+    <div class="conteudo">
+      <h2 class="titulo"><span class="dobra">Como Funciona?</span></h2>
+      <ol class="faixa faixa-passos" data-papel="faixa" style="--n:5">
+        <li><button class="peca passo" type="button" data-peca style="--i:0" data-detalhe="Avaliamos o aparelho e encontramos a causa real do problema."><b class="passo-num">01</b><svg class="peca-icone" aria-hidden="true"><use href="#i-lupa"/></svg><span class="peca-nome">Diagnóstico</span><svg class="passo-seta" aria-hidden="true"><use href="#i-seta"/></svg></button></li>
+        <li><button class="peca passo" type="button" data-peca style="--i:1" data-detalhe="Você recebe valor e prazo antes de qualquer reparo. Sem surpresa no final."><b class="passo-num">02</b><svg class="peca-icone" aria-hidden="true"><use href="#i-orcamento"/></svg><span class="peca-nome">Orçamento</span><svg class="passo-seta" aria-hidden="true"><use href="#i-seta"/></svg></button></li>
+        <li><button class="peca passo" type="button" data-peca style="--i:2" data-detalhe="O serviço é feito com ferramentas próprias e peças de qualidade."><b class="passo-num">03</b><svg class="peca-icone" aria-hidden="true"><use href="#i-reparo"/></svg><span class="peca-nome">Reparo</span><svg class="passo-seta" aria-hidden="true"><use href="#i-seta"/></svg></button></li>
+        <li><button class="peca passo" type="button" data-peca style="--i:3" data-detalhe="Tela, áudio, câmeras, carga e sinal conferidos antes de liberar."><b class="passo-num">04</b><svg class="peca-icone" aria-hidden="true"><use href="#i-teste"/></svg><span class="peca-nome">Testes</span><svg class="passo-seta" aria-hidden="true"><use href="#i-seta"/></svg></button></li>
+        <li><button class="peca passo" type="button" data-peca style="--i:4" data-detalhe="Aparelho pronto, limpo e com a garantia descrita no orçamento."><b class="passo-num">05</b><svg class="peca-icone" aria-hidden="true"><use href="#i-entrega"/></svg><span class="peca-nome">Entrega</span></button></li>
+      </ol>
     </div>
   </section>
 
-  <!-- PROCESSO -->
-  <section class="secao processo" id="processo">
-    <header class="cabecalho revelar">
-      <p class="rotulo"><i></i>Como funciona</p>
-      <h2 class="titulo">Sem surpresa <em>no caminho.</em></h2>
-    </header>
-    <ol class="etapas" id="etapas">
-      <li class="etapa revelar"><span>01</span><h3>Diagnóstico</h3><p>Análise técnica completa para identificar a causa do problema.</p></li>
-      <li class="etapa revelar"><span>02</span><h3>Aprovação</h3><p>Você recebe o orçamento detalhado e só aprova se fizer sentido.</p></li>
-      <li class="etapa revelar"><span>03</span><h3>Reparo</h3><p>Execução por especialistas, com peças de qualidade e padrão técnico rigoroso.</p></li>
-      <li class="etapa revelar"><span>04</span><h3>Testes finais</h3><p>Funcionamento, desempenho e segurança validados antes da entrega.</p></li>
-      <li class="etapas-linha" aria-hidden="true"><i id="etapas-progresso"></i></li>
-    </ol>
-  </section>
+  <div class="conteudo dupla">
+    <section class="secao secao-loja" id="loja" data-secao>
+      <h2 class="titulo"><span class="dobra">Loja RNCWEB</span></h2>
+      <div class="faixa faixa-loja" data-papel="faixa">
+        <span class="produto" data-produto="celular-creme" style="--l:68px;--a:132px"><svg class="reserva" aria-hidden="true"><use href="#i-celular"/></svg></span>
+        <span class="produto" data-produto="celular-azul" data-giro="-0.1" style="--l:68px;--a:132px"><svg class="reserva" aria-hidden="true"><use href="#i-celular"/></svg></span>
+        <span class="produto" data-produto="fone" style="--l:96px;--a:96px"><svg class="reserva" aria-hidden="true"><use href="#i-fone"/></svg></span>
+        <span class="produto" data-produto="carregador" style="--l:68px;--a:68px"><svg class="reserva" aria-hidden="true"><use href="#i-carregador"/></svg></span>
+        <span class="produto" data-produto="estojo" style="--l:58px;--a:106px"><svg class="reserva" aria-hidden="true"><use href="#i-capa"/></svg></span>
+        <button class="botao botao-azul surge" type="button" data-abrir="produtos" style="--a:.62">Ver Produtos</button>
+      </div>
+    </section>
 
-  <!-- DIFERENCIAIS -->
-  <section class="secao diferenciais" id="diferenciais">
-    <header class="cabecalho revelar">
-      <p class="rotulo"><i></i>Diferenciais</p>
-      <h2 class="titulo">Confiança que <em>dá pra ver.</em></h2>
-    </header>
-    <div class="grade-diferenciais">
-      <article class="diferencial revelar"><b>Garantia</b><p>No serviço e nas peças, com suporte depois do reparo.</p></article>
-      <article class="diferencial revelar"><b>Peças de qualidade</b><p>Originais ou equivalentes certificadas, nunca a mais barata.</p></article>
-      <article class="diferencial revelar"><b>Atendimento técnico</b><p>Quem atende entende do aparelho, do início ao fim.</p></article>
-      <article class="diferencial revelar"><b>Agilidade</b><p>Diagnóstico ágil e prazo informado antes de começar.</p></article>
+    <section class="secao secao-diferenciais" id="diferenciais" data-secao>
+      <h2 class="titulo"><span class="dobra">Nossos Diferenciais</span></h2>
+      <div class="faixa faixa-diferenciais" data-papel="faixa" style="--n:5">
+        <button class="peca" type="button" data-peca style="--i:0" data-detalhe="Todo serviço sai com garantia por escrito, no serviço e nas peças."><svg class="peca-icone" aria-hidden="true"><use href="#i-garantia"/></svg><span class="peca-nome">Garantia</span></button>
+        <button class="peca" type="button" data-peca style="--i:1" data-detalhe="Peças selecionadas e processo testado do começo ao fim."><svg class="peca-icone" aria-hidden="true"><use href="#i-qualidade"/></svg><span class="peca-nome">Qualidade</span></button>
+        <button class="peca" type="button" data-peca style="--i:2" data-detalhe="Prazo combinado antes de começar e cumprido sem enrolação."><svg class="peca-icone" aria-hidden="true"><use href="#i-rapidez"/></svg><span class="peca-nome">Rapidez</span></button>
+        <button class="peca" type="button" data-peca style="--i:3" data-detalhe="Você conversa direto com quem conserta o seu aparelho."><svg class="peca-icone" aria-hidden="true"><use href="#i-atendimento"/></svg><span class="peca-nome">Atendimento</span></button>
+        <button class="peca" type="button" data-peca style="--i:4" data-detalhe="Orçamento claro, sem taxa escondida e com o problema explicado."><svg class="peca-icone" aria-hidden="true"><use href="#i-transparencia"/></svg><span class="peca-nome">Transparência</span></button>
+      </div>
+    </section>
+  </div>
+
+  <section class="secao secao-cartoes" id="sobre" data-secao>
+    <div class="conteudo cartoes">
+      <article class="cartao" data-papel="cartao">
+        <div class="cartao-conteudo">
+          <svg class="cartao-icone" aria-hidden="true"><use href="#i-livro"/></svg>
+          <h3>Sobre</h3>
+          <p>Conheça nossa história</p>
+          <button class="link-seta" type="button" data-abrir="historia">Ler a história<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+        </div>
+      </article>
+      <article class="cartao cartao-avaliacao" id="avaliacoes" data-papel="cartao">
+        <div class="cartao-conteudo">
+          <h3>Avaliações</h3>
+          <div class="estrelas" role="img" aria-label="Nota 5 de 5"><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg><svg><use href="#i-estrela"/></svg></div>
+          <blockquote>
+            <p>“Serviço rápido e de qualidade. Meu celular ficou como novo!”</p>
+            <cite>— Lucas M.</cite>
+          </blockquote>
+          <span class="ancora-joinha" data-papel="joinha"></span>
+        </div>
+      </article>
+      <article class="cartao" data-papel="cartao">
+        <div class="cartao-conteudo">
+          <svg class="cartao-icone" aria-hidden="true"><use href="#i-pergunta"/></svg>
+          <h3>Dúvidas Frequentes</h3>
+          <p>Orçamento, prazo, garantia e dados.</p>
+          <button class="botao botao-papel" type="button" data-abrir="perguntas">Ver Perguntas</button>
+        </div>
+      </article>
     </div>
-    <div class="faixa" aria-hidden="true"><div class="faixa-trilho" id="faixa">Tela · Bateria · Conector · Câmeras · Software · Micro-solda · Tela · Bateria · Conector · Câmeras · Software · Micro-solda ·&nbsp;</div></div>
   </section>
 
-  <!-- DÚVIDAS -->
-  <section class="secao duvidas" id="duvidas">
-    <header class="cabecalho revelar">
-      <p class="rotulo"><i></i>Dúvidas frequentes</p>
-      <h2 class="titulo">Antes de <em>você perguntar.</em></h2>
-    </header>
-    <div class="perguntas">
-      <details class="pergunta revelar"><summary>Quanto custa o orçamento?<i></i></summary><p>O orçamento é sem compromisso. Você recebe o diagnóstico e o valor antes de qualquer reparo e decide se quer seguir.</p></details>
-      <details class="pergunta revelar"><summary>Quanto tempo demora o reparo?<i></i></summary><p>Depende do serviço e da disponibilidade da peça. O prazo é informado junto com o orçamento, antes de começar.</p></details>
-      <details class="pergunta revelar"><summary>O serviço tem garantia?<i></i></summary><p>Sim. Todos os serviços têm garantia no serviço e nas peças, com o prazo descrito no orçamento.</p></details>
-      <details class="pergunta revelar"><summary>Vou perder meus dados?<i></i></summary><p>Na maioria dos reparos os dados ficam intactos. Quando existe algum risco, você é avisado antes. Se puder, faça backup.</p></details>
-      <details class="pergunta revelar"><summary>Vocês atendem quais marcas?<i></i></summary><p>iPhone, Samsung, Motorola, Xiaomi, LG e outras. Se a sua não estiver na lista, chama no WhatsApp que a gente confirma.</p></details>
+  <section class="secao secao-contato" id="contato" data-secao>
+    <div class="conteudo">
+      <div class="faixa faixa-contato" data-papel="faixa">
+        <div class="contato-texto surge" style="--a:.5">
+          <h2>Entre em Contato</h2>
+          <p>Fale com a gente pelo WhatsApp ou mande seu pedido de orçamento.</p>
+        </div>
+        <a class="contato-whats surge" style="--a:.58" data-whats href="#contato" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#i-whats"/></svg></a>
+        <span class="ancora-envelope" data-papel="envelope" aria-hidden="true"><svg class="reserva" aria-hidden="true"><use href="#i-email"/></svg></span>
+        <button class="botao botao-azul surge" style="--a:.66" type="button" data-abrir="orcamento">Solicitar Orçamento<svg class="botao-icone" aria-hidden="true"><use href="#i-aviao"/></svg></button>
+      </div>
+      <footer class="rodape">
+        <ul class="rodape-info">
+          <li><svg aria-hidden="true"><use href="#i-relogio"/></svg>Seg a sex, 9h às 19h · Sáb, 9h às 14h</li>
+          <li><svg aria-hidden="true"><use href="#i-local"/></svg>Rua Exemplo, 1000 · Centro · Sua Cidade/UF</li>
+          <li><svg aria-hidden="true"><use href="#i-telefone"/></svg><a data-whats href="#contato" target="_blank" rel="noopener">(00) 00000-0000</a></li>
+          <li><svg aria-hidden="true"><use href="#i-email"/></svg><a href="mailto:contato@rncweb.com.br">contato@rncweb.com.br</a></li>
+        </ul>
+        <p class="rodape-assina"><svg viewBox="0 0 96 94" aria-hidden="true"><use href="#i-logo"/></svg>© <span id="ano">2026</span> RNCWEB · Assistência técnica e loja de celulares</p>
+      </footer>
     </div>
   </section>
-
-  <!-- CONTATO -->
-  <section class="secao contato" id="contato">
-    <div class="contato-texto revelar">
-      <p class="rotulo"><i></i>Orçamento</p>
-      <h2 class="titulo">Pronto pra ter o seu <em>de volta?</em></h2>
-      <p class="subtitulo">Conta o que aconteceu. O pedido chega pronto no nosso WhatsApp e a gente responde com o próximo passo.</p>
-      <ul class="contato-info">
-        <li><span>Horário</span><b>Seg a sex, 9h às 19h · Sáb, 9h às 14h</b></li>
-        <li><span>Endereço</span><b>Rua Exemplo, 1000 · Centro · Sua Cidade/UF</b></li>
-        <li><span>Telefone</span><b>(00) 00000-0000</b></li>
-        <li><span>E-mail</span><b>contato@rncweb.com.br</b></li>
-      </ul>
-    </div>
-    <form class="formulario revelar" id="formulario" novalidate>
-      <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required placeholder="Como podemos te chamar?"></label>
-      <label class="campo"><span>WhatsApp</span><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(00) 00000-0000"></label>
-      <label class="campo"><span>Aparelho</span>
-        <select name="aparelho" required>
-          <option value="">Selecione a marca</option>
-          <option>iPhone</option><option>Samsung</option><option>Motorola</option><option>Xiaomi</option><option>LG</option><option>Outro</option>
-        </select>
-      </label>
-      <label class="campo"><span>O que aconteceu?</span><textarea name="problema" rows="3" required placeholder="Ex.: tela trincada, não carrega, câmera embaçada…"></textarea></label>
-      <button class="botao botao-largo" type="submit">Enviar pelo WhatsApp <span aria-hidden="true">→</span></button>
-      <p class="formulario-aviso" id="formulario-aviso" role="status" aria-live="polite"></p>
-    </form>
-  </section>
-
 </main>
 
-<footer class="rodape">
-  <div class="rodape-marca">RNCWEB</div>
-  <p>Assistência técnica especializada em smartphones.</p>
-  <nav aria-label="Rodapé"><a href="#servicos">Serviços</a><a href="#jornada">Processo</a><a href="#duvidas">Dúvidas</a><a href="#contato">Contato</a></nav>
-  <small>© 2026 RNCWEB. Todos os direitos reservados.</small>
-</footer>
+<div class="detalhe" id="detalhe" popover>
+  <h3 class="detalhe-titulo"></h3>
+  <p class="detalhe-texto"></p>
+  <button class="link-seta" type="button" data-abrir="orcamento" hidden>Pedir orçamento deste serviço<svg aria-hidden="true"><use href="#i-seta"/></svg></button>
+</div>
 
-<a class="flutuante" href="#contato" data-whatsapp-rapido aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.6-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.2.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg></a>
+<dialog class="folha" id="folha-orcamento" aria-labelledby="t-orcamento">
+  <div class="folha-papel">
+    <button class="folha-fechar" type="button" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    <header class="folha-topo">
+      <svg class="folha-icone" aria-hidden="true"><use href="#i-aviao"/></svg>
+      <h2 id="t-orcamento">Solicitar Orçamento</h2>
+      <p>Conte o que aconteceu com o aparelho. A conversa continua no WhatsApp.</p>
+    </header>
+    <form class="formulario" id="formulario">
+      <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required></label>
+      <label class="campo"><span>WhatsApp</span><input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></label>
+      <label class="campo"><span>Aparelho</span><input name="aparelho" placeholder="Ex.: iPhone 13, Galaxy A54" required></label>
+      <label class="campo"><span>Serviço</span>
+        <select name="servico">
+          <option>Troca de Tela</option><option>Troca de Bateria</option><option>Reparo de Placa</option><option>Conectores</option><option>Outros Serviços</option><option>Compra na loja</option>
+        </select>
+      </label>
+      <label class="campo campo-largo"><span>O que aconteceu?</span><textarea name="mensagem" rows="3" placeholder="Ex.: caiu e a tela parou de responder no canto"></textarea></label>
+      <button class="botao botao-azul campo-largo" type="submit">Enviar pelo WhatsApp<svg class="botao-icone" aria-hidden="true"><use href="#i-aviao"/></svg></button>
+    </form>
+  </div>
+</dialog>
 
-<!-- vendor local: nada de CDN, abre até offline. RNCWEB -->
-<script src="vendor/gsap/gsap.min.js"></script>
-<script src="vendor/gsap/ScrollTrigger.min.js"></script>
-<script type="module" src="js/principal.js"></script>
+<dialog class="folha" id="folha-historia" aria-labelledby="t-historia">
+  <div class="folha-papel">
+    <button class="folha-fechar" type="button" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    <header class="folha-topo">
+      <svg class="folha-icone" aria-hidden="true"><use href="#i-livro"/></svg>
+      <h2 id="t-historia">Nossa história</h2>
+    </header>
+    <div class="folha-texto">
+      <p>A RNCWEB é assistência técnica e loja de celulares. A ideia é simples: tratar cada aparelho como peça única, com diagnóstico honesto, reparo cuidadoso e conversa direta com quem conserta.</p>
+      <p>Da troca de tela ao reparo de placa, o processo é o mesmo: entender o problema, explicar o que vai ser feito e só começar depois do seu ok.</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="folha" id="folha-perguntas" aria-labelledby="t-perguntas">
+  <div class="folha-papel">
+    <button class="folha-fechar" type="button" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    <header class="folha-topo">
+      <svg class="folha-icone" aria-hidden="true"><use href="#i-pergunta"/></svg>
+      <h2 id="t-perguntas">Dúvidas Frequentes</h2>
+    </header>
+    <div class="perguntas">
+      <details class="pergunta"><summary>Quanto custa o orçamento?</summary><p>O orçamento é sem compromisso. Você recebe o diagnóstico e o valor antes de qualquer reparo e decide se quer seguir.</p></details>
+      <details class="pergunta"><summary>Quanto tempo demora o reparo?</summary><p>Depende do serviço e da disponibilidade da peça. O prazo é informado junto com o orçamento, antes de começar.</p></details>
+      <details class="pergunta"><summary>O serviço tem garantia?</summary><p>Sim. Todos os serviços têm garantia no serviço e nas peças, com o prazo descrito no orçamento.</p></details>
+      <details class="pergunta"><summary>Vou perder meus dados?</summary><p>Na maioria dos reparos os dados ficam intactos. Quando existe algum risco, você é avisado antes. Se puder, faça backup.</p></details>
+      <details class="pergunta"><summary>Vocês atendem quais marcas?</summary><p>iPhone, Samsung, Motorola, Xiaomi, LG e outras. Se a sua não estiver na lista, chama no WhatsApp que a gente confirma.</p></details>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="folha" id="folha-produtos" aria-labelledby="t-produtos">
+  <div class="folha-papel">
+    <button class="folha-fechar" type="button" data-fechar aria-label="Fechar"><svg aria-hidden="true"><use href="#i-fechar"/></svg></button>
+    <header class="folha-topo">
+      <svg class="folha-icone" aria-hidden="true"><use href="#i-celular"/></svg>
+      <h2 id="t-produtos">Loja RNCWEB</h2>
+      <p>Disponibilidade e preço mudam rápido. Consulte direto no WhatsApp.</p>
+    </header>
+    <ul class="vitrine">
+      <li><svg aria-hidden="true"><use href="#i-celular"/></svg><div><h3>Celulares</h3><p>Aparelhos para venda, conferidos antes de sair.</p></div><a class="link-seta" data-whats="Olá! Quero saber dos celulares disponíveis na loja." href="#loja" target="_blank" rel="noopener">Consultar<svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+      <li><svg aria-hidden="true"><use href="#i-fone"/></svg><div><h3>Fones de ouvido</h3><p>Com fio e sem fio.</p></div><a class="link-seta" data-whats="Olá! Quero saber dos fones de ouvido disponíveis." href="#loja" target="_blank" rel="noopener">Consultar<svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+      <li><svg aria-hidden="true"><use href="#i-carregador"/></svg><div><h3>Carregadores e cabos</h3><p>Para Android e iPhone.</p></div><a class="link-seta" data-whats="Olá! Quero saber dos carregadores e cabos disponíveis." href="#loja" target="_blank" rel="noopener">Consultar<svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+      <li><svg aria-hidden="true"><use href="#i-capa"/></svg><div><h3>Capas e películas</h3><p>Proteção para o dia a dia.</p></div><a class="link-seta" data-whats="Olá! Quero saber das capas e películas disponíveis." href="#loja" target="_blank" rel="noopener">Consultar<svg aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+    </ul>
+  </div>
+</dialog>
+
+<p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+<!-- RNCWEB · cada pedaço desta página é papel -->
+
 </body>
 </html>
